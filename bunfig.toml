@@ -3,6 +3,8 @@ logLevel = "warn"
 [install]
 exact = true
 saveTextLockfile = true
+# Refuse package versions published less than three days ago (in seconds).
+minimumReleaseAge = 259200
 
 [test]
 root = "tests"
