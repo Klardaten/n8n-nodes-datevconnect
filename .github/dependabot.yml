@@ -1,0 +1,24 @@
+version: 2
+updates:
+  # Keeps the commit SHAs that pin the GitHub Actions in .github/workflows current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  # npm dependencies of the root package and the five workspace packages.
+  # Minor and patch updates arrive as one monthly pull request per directory.
+  # Major updates stay separate so each can be reviewed. Security updates are
+  # not affected by the schedule or the limit.
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /packages/*
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - minor
+          - patch
